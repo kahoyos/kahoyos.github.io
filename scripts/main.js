@@ -26,6 +26,13 @@ $(function () {
   });
 });
 
+const searchInput = document.querySelector(".search-bar__input");
+const searchButton = document.querySelector(".search-bar__submit");
+
+// Some browsers (notably Safari) don't focus a <button> when it's clicked.
+// Focusing the input explicitly makes the magnifying glass open the bar.
+searchButton.addEventListener("click", () => searchInput.focus());
+
 const showOnPx = 200;
 const backToTopButton = document.querySelector(".back-to-top");
 
