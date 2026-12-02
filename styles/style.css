@@ -90,6 +90,7 @@ img {
   font-size: 1.5rem;
   border: 0;
   background: transparent;
+  padding-left: 0.8rem;
   position: absolute;
   top: 0;
   bottom: 0;
@@ -116,7 +117,7 @@ img {
 }
 
 .search-bar:focus-within {
-  width: 350%;
+  width: 140px;
   border: 2px solid gray;
   opacity: 1;
 }
