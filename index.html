@@ -9,6 +9,31 @@
     />
     <title>KAH Insurance Group | Business Insurance</title>
 
+    <!-- Set the theme before stylesheets load so there's no color flash. -->
+    <script>
+      (function () {
+        const valid = [
+          "christmas",
+          "earthday",
+          "halloween",
+          "thanksgiving",
+          "blue",
+        ];
+        const month = new Date().getMonth() + 1;
+        const seasonal = {
+          4: "earthday",
+          10: "halloween",
+          11: "thanksgiving",
+          12: "christmas",
+        };
+        const requested = new URLSearchParams(location.search).get("theme");
+        const theme = valid.includes(requested)
+          ? requested
+          : seasonal[month] || "blue";
+        document.documentElement.dataset.theme = theme;
+      })();
+    </script>
+
     <link
       href="https://cdn.jsdelivr.net/npm/bootstrap@5.0.2/dist/css/bootstrap.min.css"
       rel="stylesheet"
@@ -421,6 +446,22 @@
         />
       </svg>
     </button>
+
+    <!-- Halloween-only decorations. Hidden for every other theme. -->
+    <div class="halloween-decor" aria-hidden="true">
+      <span class="halloween-ghost ghost-1">
+        <i class="fa-solid fa-ghost"></i>
+      </span>
+      <span class="halloween-ghost ghost-2">
+        <i class="fa-solid fa-ghost"></i>
+      </span>
+      <span class="halloween-ghost ghost-3">
+        <i class="fa-solid fa-ghost"></i>
+      </span>
+      <span class="halloween-ghost ghost-4">
+        <i class="fa-solid fa-ghost"></i>
+      </span>
+    </div>
 
     <script
       src="https://cdn.jsdelivr.net/npm/bootstrap@5.0.2/dist/js/bootstrap.bundle.min.js"
