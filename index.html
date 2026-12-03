@@ -13,11 +13,10 @@
     <script>
       (function () {
         const valid = [
-          "christmas",
           "earthday",
           "halloween",
           "thanksgiving",
-          "blue",
+          "christmas",
         ];
         const month = new Date().getMonth() + 1;
         const seasonal = {
@@ -29,7 +28,7 @@
         const requested = new URLSearchParams(location.search).get("theme");
         const theme = valid.includes(requested)
           ? requested
-          : seasonal[month] || "blue";
+          : seasonal[month] || "";
         document.documentElement.dataset.theme = theme;
       })();
     </script>
