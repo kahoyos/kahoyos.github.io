@@ -639,6 +639,10 @@ img {
     padding-bottom: 7rem;
   }
 
+  .site-nav .navbar-nav {
+    align-items: center;
+  }
+
   .site-nav .nav-link {
     margin: 0.4rem 0;
   }
@@ -672,5 +676,11 @@ img {
 
   .contact-panel {
     padding: 2.5rem;
+  }
+
+  /* g-5 gutters are wider than the container padding on small screens,
+     which pushes the row past the viewport and leaves a white sliver. */
+  .row.g-5 {
+    --bs-gutter-x: 1.5rem;
   }
 }
